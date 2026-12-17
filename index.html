@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .container{
+            width:420px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border:1px solid rgba(255,255,255,0.2);
+            padding:30px;
+            border-radius:25px;
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .title{
+            text-align:center;
+            color:white;
+            margin-bottom:25px;
+        }
+
+        .title h2{
+            font-size:30px;
+        }
+
+        .title p{
+            margin-top:8px;
+            color:#ddd;
+            font-size:14px;
+        }
+
+        .chat-box{
+            background:rgba(255,255,255,0.12);
+            border-radius:20px;
+            padding:20px;
+            min-height:180px;
+            margin-bottom:20px;
+        }
+
+        .user-msg{
+            background:#4facfe;
+            color:white;
+            padding:12px;
+            border-radius:15px 15px 0px 15px;
+            margin-bottom:15px;
+            text-align:right;
+        }
+
+        .bot-msg{
+            background:white;
+            color:#333;
+            padding:12px;
+            border-radius:15px 15px 15px 0px;
+            box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+        }
+
+        input{
+            flex:1;
+            padding:15px;
+            border:none;
+            border-radius:15px;
+            outline:none;
+            font-size:16px;
+        }
+
+        button{
+            width:90px;
+            border:none;
+            border-radius:15px;
+            background:#4facfe;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#007bff;
+            transform:scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h2> AI Chatbot</h2>
+        <p>Ask me anything</p>
+    </div>
+
+    <div class="chat-box">
+
+        {% if user_message %}
+        <div class="user-msg">
+            {{ user_message }}
+        </div>
+        {% endif %}
+
+        {% if reply %}
+        <div class="bot-msg">
+             {{ reply }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="message"
+            placeholder=""
+            required
+        >
+
+        <button type="submit">
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+
+<!-- 
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI உரையாடல் உதவியாளர்</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .container{
+            width:420px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border:1px solid rgba(255,255,255,0.2);
+            padding:30px;
+            border-radius:25px;
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .title{
+            text-align:center;
+            color:white;
+            margin-bottom:25px;
+        }
+
+        .title h2{
+            font-size:28px;
+        }
+
+        .title p{
+            margin-top:8px;
+            color:#ddd;
+            font-size:14px;
+        }
+
+        .chat-box{
+            background:rgba(255,255,255,0.12);
+            border-radius:20px;
+            padding:20px;
+            min-height:180px;
+            margin-bottom:20px;
+        }
+
+        .user-msg{
+            background:#4facfe;
+            color:white;
+            padding:12px;
+            border-radius:15px 15px 0px 15px;
+            margin-bottom:15px;
+            text-align:right;
+        }
+
+        .bot-msg{
+            background:white;
+            color:#333;
+            padding:12px;
+            border-radius:15px 15px 15px 0px;
+            box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+        }
+
+        input{
+            flex:1;
+            padding:15px;
+            border:none;
+            border-radius:15px;
+            outline:none;
+            font-size:15px;
+        }
+
+        button{
+            width:90px;
+            border:none;
+            border-radius:15px;
+            background:#4facfe;
+            color:white;
+            font-size:15px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#007bff;
+            transform:scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h2> AI உரையாடல் உதவியாளர்</h2>
+        <p>எதையும் கேளுங்கள்</p>
+    </div>
+
+    <div class="chat-box">
+
+        {% if user_message %}
+        <div class="user-msg">
+            {{ user_message }}
+        </div>
+        {% endif %}
+
+        {% if reply %}
+        <div class="bot-msg">
+             {{ reply }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="message"
+            placeholder="உங்கள் செய்தியை  செய்யவும்..."
+            required
+        >
+
+        <button type="submit">
+            அனுப்பு
+        </button>
+
+    </form>
+
+</div>
+
+<!----voice input script-->
+<!-- <script>
+
+function startVoice(){
+    const recognition=new(window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recogition.lang="ta-IN"; //TAMIL
+    recognition.start();
+
+    recognition.onresult=function(event){
+        const speechText=event.results[0][0].transcript;
+        document.getElementById("message").value=speechText;
+    };
+
+    recognition.onerror=function(event){
+        alert("voice error:"+ event.error);
+    };
+
+}
+
+</script>
+<!--voice output script-->
+
+<!-- <script>
+
+    function speak(text){
+        const speech=new SpeechStnthesisUtterance(text);
+        speech.lang="ta-IN";
+        window.speechSynthesis.speak(speech);
+
+    }
+
+</script>
+
+</body>
+</html>  -->
